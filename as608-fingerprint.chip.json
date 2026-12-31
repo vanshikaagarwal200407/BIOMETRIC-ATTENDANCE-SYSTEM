@@ -1,0 +1,13 @@
+{
+  "name": "as608-fingerprint",
+  "author": "Joseph kojo Otabil",
+  "pins": [
+    "VCC",
+    "",
+    "GND",
+    "Rx",
+    "",
+    "Tx"
+  ],
+  "controls": []
+}
