@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 268.62,
+      "left": -302.63,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": 572.8,
+      "left": -407.2,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "chip-as608-fingerprint",
+      "id": "chip1",
+      "top": 256.7,
+      "left": -699.88,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "chip-a9g-gsm",
+      "id": "chip2",
+      "top": 446.5,
+      "left": -699.52,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ds1307",
+      "id": "rtc1",
+      "top": 360.1,
+      "left": -521.2,
+      "rotate": 270,
+      "attrs": {}
+    },
+    { "type": "wokwi-microsd-card", "id": "sd1", "top": 259.43, "left": -556.73, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 438.9,
+      "left": -101.1,
+      "rotate": 90,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "encoder1",
+      "top": 312.3,
+      "left": -115.2,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "chip-power-supply",
+      "id": "chip3",
+      "top": 652.6,
+      "left": -791.02,
+      "rotate": 90,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "chip2:Rx", "esp:16", "orange", [ "v0" ] ],
+    [ "chip2:Tx", "esp:17", "gold", [ "v0" ] ],
+    [ "chip2:GND", "esp:GND.1", "black", [ "v11.41", "h76.8", "v-19.2" ] ],
+    [ "chip1:Tx", "esp:37", "gold", [ "v-57.21", "h479.64", "v201.6" ] ],
+    [ "chip1:Rx", "esp:36", "orange", [ "h-0.36", "v-28.41", "h451.2", "v182.4" ] ],
+    [ "chip1:VCC", "esp:3V3.1", "red", [ "v28.8", "h278.04", "v-57.6" ] ],
+    [ "chip1:GND", "esp:GND.1", "black", [ "v9.6", "h76.8", "v163.2" ] ],
+    [ "bz1:2", "esp:48", "violet", [ "h-67.2", "v-38.8" ] ],
+    [ "bz1:1", "esp:GND.3", "black", [ "h-28.8", "v28.8" ] ],
+    [ "sd1:CS", "esp:4", "gold", [ "h0" ] ],
+    [ "esp:6", "sd1:SCK", "cyan", [ "h-48.05", "v-76.8", "h-86.4", "v28.81" ] ],
+    [ "sd1:DO", "esp:7", "orange", [ "h115.2", "v76.91" ] ],
+    [ "sd1:GND", "chip1:GND", "black", [ "h28.8", "v-47.89", "h-144", "v96", "h-38.4" ] ],
+    [ "sd1:DI", "esp:15", "blue", [ "h76.8", "v47.91" ] ],
+    [ "encoder1:DT", "esp:42", "violet", [ "h-48", "v-19.3" ] ],
+    [ "esp:41", "encoder1:CLK", "gray", [ "h28.8", "v19.2" ] ],
+    [ "encoder1:GND", "esp:GND.2", "black", [ "h-38.4", "v-39.2" ] ],
+    [ "esp:45", "encoder1:SW", "blue", [ "h67.2", "v-76.8", "h9.6" ] ],
+    [ "rtc1:SDA", "esp:9", "#8f4814", [ "v28.8", "h134.1", "v-28.8" ] ],
+    [ "rtc1:SCL", "esp:10", "gold", [ "v19.2", "h143.8", "v-9.6" ] ],
+    [ "rtc1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "h-38.4", "v-76.8", "h124.8", "v-28.8" ] ],
+    [ "lcd1:SDA", "rtc1:SDA", "#8f4814", [ "h0" ] ],
+    [ "lcd1:SCL", "rtc1:SCL", "gold", [ "h0" ] ],
+    [ "lcd1:VCC", "chip3:VCC", "red", [ "h0" ] ],
+    [ "chip2:VCC", "chip3:VCC", "red", [ "h0", "v97.81" ] ],
+    [
+      "encoder1:VCC",
+      "chip3:VCC",
+      "red",
+      [ "h-19.2", "v-58", "h172.8", "v508.8", "h-566.4", "v-182.4", "h0" ]
+    ],
+    [
+      "esp:GND.4",
+      "chip3:GND",
+      "black",
+      [ "h86.4", "v28.8", "h115.2", "v249.6", "h-681.6", "v-57.6" ]
+    ],
+    [ "rtc1:5V", "chip3:VCC", "red", [ "v28.8", "h-48.4", "v153.6" ] ],
+    [ "sd1:VCC", "chip3:VCC", "red", [ "h76.8", "v-153.46", "h-316.8", "v67.2" ] ],
+    [ "esp:5V", "chip3:VCC", "red", [ "h-307.25", "v124.8" ] ]
+  ],
+  "dependencies": {}
+}
